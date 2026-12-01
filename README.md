@@ -28,6 +28,22 @@ If you don't know an item, say so: the agent infers it from the data where possi
 
 ---
 
+### Example data
+One example subject (mouse: 4D DCE + CISS structural) and the DSURQE 40 µm mouse atlas are attached to the release
+`data-v1` (too large for the git history). Download them into place with the GitHub CLI:
+
+```bash
+gh release download data-v1 -p 'FLASH_DCE.nii.gz' -p 'CISS.nii.gz' -D data
+gh release download data-v1 -p 'DSURQE_*' -p 'dsurqe_labels.csv' -D atlas/DSURQE_40micron
+gh release download data-v1 -p 'RELEASE_SHA256SUMS' -O - | (cd data && sha256sum -c --ignore-missing)
+```
+
+The atlas images are gzip-compressed copies of the downloaded `.nii` files (voxel-identical).
+`DSURQE_40micron_mask_fixedaffine.nii.gz` is the mask with the template's affine: the mask as distributed has its x and
+z axes swapped in the header.
+
+---
+
 ## 2. Start a run
 
 Open Claude Code in this folder and describe the data, for example:
