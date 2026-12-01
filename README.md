@@ -28,19 +28,18 @@ If you don't know an item, say so: the agent infers it from the data where possi
 
 ---
 
-### Example data
-One example subject (mouse: 4D DCE + CISS structural) and the DSURQE 40 µm mouse atlas are attached to the release
-`data-v1` (too large for the git history). Download them into place with the GitHub CLI:
+### Atlas download
+The DSURQE 40 µm mouse atlas used so far is attached to the release `data-v1` (too large for the git history; input
+data are not distributed). Download it into place with the GitHub CLI:
 
 ```bash
-gh release download data-v1 -p 'FLASH_DCE.nii.gz' -p 'CISS.nii.gz' -D data
-gh release download data-v1 -p 'DSURQE_*' -p 'dsurqe_labels.csv' -D atlas/DSURQE_40micron
-gh release download data-v1 -p 'RELEASE_SHA256SUMS' -O - | (cd data && sha256sum -c --ignore-missing)
+gh release download data-v1 -p 'DSURQE_*' -p 'dsurqe_labels.csv' -p 'RELEASE_SHA256SUMS' -D atlas/DSURQE_40micron
+(cd atlas/DSURQE_40micron && sha256sum -c RELEASE_SHA256SUMS)
 ```
 
-The atlas images are gzip-compressed copies of the downloaded `.nii` files (voxel-identical).
+The images are gzip-compressed copies of the downloaded `.nii` files (voxel-identical).
 `DSURQE_40micron_mask_fixedaffine.nii.gz` is the mask with the template's affine: the mask as distributed has its x and
-z axes swapped in the header.
+z axes swapped in the header. The agent can also download an atlas itself if you ask.
 
 ---
 
@@ -119,4 +118,5 @@ Nothing is overwritten: another rank or filter set gets new file names.
 | `study/study_template.yaml` | every dataset key with its default |
 | `templates/` | Python modules the agent reads for ideas (never run) |
 
-Created during a run and not tracked: `data/`, `atlas/`, `code/`, `study/study.yaml`, `study/STUDY.md`, `results/`.
+`data/` is in the repository only as an empty folder (put your images there; they are not tracked).
+Created during a run and not tracked: `atlas/`, `code/`, `study/study.yaml`, `study/STUDY.md`, `results/`.

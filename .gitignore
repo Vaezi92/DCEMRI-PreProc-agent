@@ -1,5 +1,6 @@
 # inputs and downloads (large, possibly not shareable)
-data/
+data/*
+!data/.gitkeep
 atlas/
 
 # created per run by the agent
