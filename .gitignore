@@ -1,0 +1,25 @@
+# inputs and downloads (large, possibly not shareable)
+data/
+atlas/
+
+# created per run by the agent
+results/
+code/
+study/study.yaml
+study/STUDY.md
+
+# image and array files anywhere
+*.nii
+*.nii.gz
+*.npz
+*.npy
+*.mat
+*.pdf
+*.ipynb
+
+# python and editor clutter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+.claude/settings.local.json

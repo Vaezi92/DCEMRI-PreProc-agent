@@ -1,0 +1,73 @@
+# Study file template (PREPROCESS §1.3). The agent copies this to study/study.yaml and fills it from the user's
+# answers or document; every filled value also gets a source line in study/STUDY.md. null = unknown (ask or infer).
+study:
+  name: null
+  species: null
+  brain_volume_uL: null        # or brain_length_mm; all morphological sizes scale with brain length
+  brain_length_mm: null
+  brain_volume_range_uL: null  # [min, max] for the mask plausibility check
+subjects: []                   # e.g. [sub-01]; file patterns below may use {subject}
+files:
+  dce: null                    # 4D magnitude series
+  structural: null             # 3D (repeats allowed as 4D)
+  structural_contrast: null    # T2w, T1w, CISS, ...
+  atlas: null                  # optional template image
+  atlas_brain_mask: null
+  atlas_labels: null
+  t1_vfa: null                 # optional VFA series (tier A)
+  b1: null                     # optional double-angle pair
+dce:
+  frame_interval_s: null       # or frame_times_s (list or file)
+  frame_times_s: null
+  total_duration_s: null       # optional cross-check
+  n_baseline_frames: null      # user value; the detected value wins if they differ (logged)
+  sequence: null               # e.g. spoiled gradient echo
+  TR_ms: null
+  flip_deg: null
+  field_T: null
+  readout_axis: null           # optional voxel axis (0/1/2)
+  phase_axes: null             # optional list of voxel axes
+injection:
+  site: null
+  start_frame: null            # default = number of baseline frames
+  duration_min: null
+  volume_uL: null
+  rate_uL_per_min: null
+  agent: null
+tracer:
+  r1_per_s_per_mM: null
+  infusate_mM: null
+calibration:
+  vfa_flip_deg: []
+  b1_flip_deg: []
+  t1_tissue_ms: null           # tier B only (literature, cite in STUDY.md)
+  t1_csf_ms: null
+quantification:
+  tier: auto                   # auto | A | B | C
+  ser_max_pct: null            # tier C validity bounds (optional)
+  ser_floor_pct: null
+  conc_floor_mM: -0.05
+registration:
+  atlas_search_mm: null        # default: about one brain length
+  affine_scale_limits: [0.85, 1.18]
+  nonlinear: false
+  swap_axes_candidates: false  # include 90-degree axis swaps in the rotation search
+  motion_mask: head            # head | edge | none (fixed-image mask for frame registration)
+mask:
+  erode_frac: 0.05             # erosion radius = erode_frac x brain length
+  prior_margin_frac: 0.04
+  s0_min_frac: 0.05
+noise:
+  fd_flag_vox: 0.5
+  spike_ratio: 100
+  spike_isolation: 10
+  spike_core_k: 6
+  zipper_z: 8
+  outlier_z: 5
+  drift_fit_after_min: 60
+pod:
+  max_modes: 30
+  late_window_start_min: null  # default: steepest rise of the brain curve + 20 min
+  lb_lags: 8
+  n_null: 2000
+  match_window: 2              # partner modes k-2..k+2
