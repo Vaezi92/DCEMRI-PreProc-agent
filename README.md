@@ -118,5 +118,6 @@ Nothing is overwritten: another rank or filter set gets new file names.
 | `study/study_template.yaml` | every dataset key with its default |
 | `templates/` | Python modules the agent reads for ideas (never run) |
 
-`data/` is in the repository only as an empty folder (put your images there; they are not tracked).
-Created during a run and not tracked: `atlas/`, `code/`, `study/study.yaml`, `study/STUDY.md`, `results/`.
+`data/` and `atlas/` are in the repository only as empty folders (put your images and atlas there; their contents are
+not tracked).
+Created during a run and not tracked: `code/`, `study/study.yaml`, `study/STUDY.md`, `results/`.
